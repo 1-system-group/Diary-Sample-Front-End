@@ -5,24 +5,20 @@ import { Modal } from 'bootstrap'
 function CreateButton({createYes}) {
 
     const modalRef = useRef()
-    
-    let modalInstance = null
 
     const handleShowModal = () => {
-        modalInstance = new Modal(modalRef.current)
-        modalInstance.show()
+       const modalEl = modalRef.current
+       if (modalEl) {
+           const modal = Modal.getOrCreateInstance(modalEl)
+           modal.show()
+       }
     }
 
     const handleCloseModal = () => {
-        if (modalInstance) {
-            modalInstance.hide()
-        } else {
-            // fallback: Bootstrapがdata-bs-dismissを使って閉じる
-            const modalEl = modalRef.current
-            const instance = Modal.getInstance(modalEl)
-            if (instance) {
-                instance.hide()
-            }
+        const modalEl = modalRef.current
+        if (modalEl) {
+            const modal = Modal.getInstance(modalEl)
+            modal?.hide()
         }
     }
 
@@ -34,9 +30,10 @@ function CreateButton({createYes}) {
 
     return (
         <div>
-            <button type="button" id="create" className="btn btn-sm manage_theme" data-bs-toggle="modal" data-bs-target="#updModal" onClick={() => handleShowModal()} >登録</button>
+            <button type="button" id="create" className="btn btn-sm manage_theme" onClick={() => handleShowModal()} >登録</button>
 
             <div
+                id="updModal"
                 className="modal fade"
                 ref={modalRef}
                 tabIndex="-1"

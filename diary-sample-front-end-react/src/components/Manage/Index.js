@@ -5,8 +5,8 @@ import UnlockButton from './UnlockButton.js'
 import Header from './Header.js'
 import Footer from './Footer.js'
 
+import { Modal } from 'bootstrap'
 import 'bootstrap/dist/css/bootstrap.min.css'
-import 'bootstrap/dist/js/bootstrap.min.js'
 import 'bootstrap-icons/font/bootstrap-icons.css'
 
 import '../../css/manage.css'
